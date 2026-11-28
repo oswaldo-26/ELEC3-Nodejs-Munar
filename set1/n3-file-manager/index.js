@@ -14,8 +14,12 @@ const filesFolder = path.join(__dirname, "files");
 const command = process.argv[2];
 const fileName = process.argv[3];
 
-// create the full path of the selected file
-const filePath = path.join(filesFolder, fileName);
+// create the file path only when a filename is provided
+let filePath = "";
+
+if (fileName) {
+    filePath = path.join(filesFolder, fileName);
+}
 
 // create a new text file with content
 if (command === "create") {
@@ -71,4 +75,37 @@ else if (command === "delete") {
     } else {
         console.log("Error: File does not exist.");
     }
+}
+
+// display all files inside the files folder
+else if (command === "list") {
+    // get all filenames from the files folder
+    const fileList = fs.readdirSync(filesFolder);
+
+    // check if the folder is empty
+    if (fileList.length === 0) {
+        console.log("No files found.");
+    } else {
+        // display the details of each file
+        fileList.forEach((file) => {
+            // create the full path of the file
+            const currentFilePath = path.join(filesFolder, file);
+
+            // get the filename, extension, and content
+            const name = path.basename(currentFilePath);
+            const extension = path.extname(currentFilePath);
+            const content = fs.readFileSync(currentFilePath, "utf8");
+
+            console.log("--------------------");
+            console.log("Full path:", currentFilePath);
+            console.log("Filename:", name);
+            console.log("Extension:", extension);
+            console.log("Content:", content);
+        });
+    }
+}
+
+// display a message for unknown commands
+else {
+    console.log("Unknown command. Use create, read, update, delete, or list.");
 }

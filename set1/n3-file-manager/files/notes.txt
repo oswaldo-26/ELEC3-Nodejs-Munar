@@ -1,1 +1,2 @@
-Hi. This is my text 1st file.
+This is my first text file.
+This is the updated content.
