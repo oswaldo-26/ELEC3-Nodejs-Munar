@@ -36,3 +36,11 @@ const server = http.createServer(handleRequest);
 server.listen(8000, () => {
     console.log("Server running at http://localhost:8000");
 });
+
+
+// this activity demonstrates how to create a basic http server using
+// node.js and its built-in http module. it handles incoming requests
+// and provides different responses for the home, about, and contact routes.
+// it also handles unknown routes by returning a 404 error response.
+// the server uses port 8000 and sends the appropriate status codes
+// and content-type headers for each response.
